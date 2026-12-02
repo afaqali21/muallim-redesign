@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF8F1"/><stop offset="1" stop-color="#F2EAD9"/></linearGradient>
+<pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#C9A24B" stroke-width="1.2" opacity=".35">
+<rect x="22" y="22" width="36" height="36"/>
+<rect x="22" y="22" width="36" height="36" transform="rotate(45 40 40)"/>
+<circle cx="0" cy="0" r="6"/><circle cx="80" cy="0" r="6"/><circle cx="0" cy="80" r="6"/><circle cx="80" cy="80" r="6"/>
+</g>
+</pattern>
+</defs>
+<rect width="1200" height="800" fill="url(#bg)"/>
+<rect width="1200" height="800" fill="url(#p)"/>
+<circle cx="600" cy="400" r="336" fill="#CFE3DD" opacity=".6"/>
+<g transform="translate(272.0 72.0) scale(1.640)">
+<path d="M300 92 a70 70 0 1 0 0 116 a56 56 0 1 1 0 -116 z" fill="#E9D29A"/>
+<path d="M70 330 Q170 300 230 200 T330 120" stroke="#0F5A50" stroke-width="8" fill="none" stroke-linecap="round"/>
+<ellipse cx="118" cy="312" rx="30" ry="12" transform="rotate(-20 118 312)" fill="#0F5A50"/><ellipse cx="160" cy="280" rx="30" ry="12" transform="rotate(30 160 280)" fill="#2E8577"/><ellipse cx="196" cy="244" rx="30" ry="12" transform="rotate(-30 196 244)" fill="#0F5A50"/><ellipse cx="226" cy="206" rx="30" ry="12" transform="rotate(25 226 206)" fill="#2E8577"/><ellipse cx="264" cy="170" rx="30" ry="12" transform="rotate(-35 264 170)" fill="#0F5A50"/><ellipse cx="298" cy="140" rx="30" ry="12" transform="rotate(20 298 140)" fill="#2E8577"/>
+<rect x="50" y="338" width="300" height="8" rx="4" fill="#0B3B36" opacity=".2"/></g>
+</svg>

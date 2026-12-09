@@ -1,124 +1,121 @@
 import Image from "next/image";
+import Link from "next/link";
 import { images } from "@/content/images";
-import { footerBlocks, site } from "@/content/site";
+import { donationHref, site } from "@/content/site";
 import { Icon } from "../icons";
-import { Container, Lines } from "../ui";
+import { Container } from "../ui";
 import { SocialLinks } from "./social-links";
 
-/** Live footer reads "Muallim Academy Copyright 2026 - …". Update yearly. */
 const COPYRIGHT_YEAR = "2026";
 
-function FooterHeading({ children }: { children: string }) {
-  return <h2 className="font-display text-xl font-semibold text-gold-200">{children}</h2>;
+const explore = [
+  { label: "Madrasa", href: "/madrasa/" },
+  { label: "Jummah", href: "/jummah-prayer/" },
+  { label: "Adult Quran Class", href: "/adults-quran-class/" },
+  { label: "Volunteering", href: "/volunteering/" },
+  { label: "Funeral", href: "/funeral-advice/" },
+  { label: "Donation", href: donationHref },
+  { label: "Register Now", href: "/register-now/" },
+  { label: "Contact Us", href: "/contact-us/" },
+];
+
+function Heading({ children }: { children: string }) {
+  return <h2 className="font-sans text-xs font-bold tracking-[0.2em] text-gold-200 uppercase">{children}</h2>;
 }
 
 export function Footer() {
   return (
-    <footer className="relative bg-pine-950 text-pine-100">
-      <div aria-hidden className="bg-geometric absolute inset-0 opacity-40" />
-      <Container className="relative grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_1fr] lg:gap-10">
-        <div className="sm:col-span-2 lg:col-span-1">
-          <div className="inline-block rounded-2xl bg-ivory p-3">
+    <footer className="bg-teal-950 px-0 pt-20 pb-8 text-sm text-teal-100">
+      <Container className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div className="inline-block rounded-2xl bg-ivory p-2.5 ring-1 ring-gold-400/70">
             <Image
               src={images.logo.src}
-              alt={images.logo.alt}
+              alt=""
               width={images.logo.width}
               height={images.logo.height}
+              sizes="96px"
               className="h-24 w-auto"
             />
           </div>
+          <p className="mt-5 font-display text-[1.875rem] font-bold text-ivory">Muallim Academy</p>
+          <p className="mt-3 leading-[1.7]">Registered address: 124 City Road, London, EC1V 2NX</p>
+          <p className="mt-2 leading-[1.7]">Registered charity no. {site.charityNumber}</p>
+          <SocialLinks className="mt-5" />
         </div>
 
-        <div className="space-y-4">
-          <FooterHeading>{footerBlocks.registered.heading}</FooterHeading>
-          <address className="not-italic leading-relaxed">
-            <Lines lines={footerBlocks.registered.lines} />
-          </address>
-          <dl className="space-y-2 text-sm">
-            <div>
-              <dt className="text-pine-300">Call us:</dt>
-              <dd>
-                <a href={site.phone.href} className="inline-flex min-h-8 items-center gap-2 hover:text-gold-200">
-                  <Icon name="phone" className="size-4 text-gold-300" />
-                  {site.phone.label}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-pine-300">Whatsapp us:</dt>
-              <dd>
-                <a
-                  href={site.whatsapp.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center gap-2 hover:text-gold-200"
-                >
-                  <Icon name="whatsapp" className="size-4 text-gold-300" />
-                  {site.whatsapp.label}
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              </dd>
-            </div>
-          </dl>
+        <div>
+          <Heading>Locations</Heading>
+          <p className="mt-3.5 leading-[1.7]">
+            <b className="text-ivory">Madrasa</b>
+            <br />
+            Harrow High School, Gayton Road, Harrow HA1 2JG
+          </p>
+          <p className="mt-3 leading-[1.7]">
+            <b className="text-ivory">Jummah &amp; Adults Quran Class</b>
+            <br />
+            Victoria Hall, Harrow HA1 6QT
+          </p>
         </div>
 
-        <div className="space-y-4">
-          <FooterHeading>{footerBlocks.madrasa.heading}</FooterHeading>
-          <address className="not-italic leading-relaxed">
-            <Lines lines={footerBlocks.madrasa.lines} />
-          </address>
-          <dl className="space-y-2 text-sm">
-            <div>
-              <dt className="text-pine-300">Email:</dt>
-              <dd>
-                <a href={site.email.href} className="inline-flex min-h-8 items-center gap-2 break-all hover:text-gold-200">
-                  <Icon name="mail" className="size-4 shrink-0 text-gold-300" />
-                  {site.email.label}
-                </a>
-              </dd>
-            </div>
-          </dl>
-          <p className="text-sm">Registered Charity No: {site.charityNumber}</p>
-          <SocialLinks className="pt-1 text-ivory" />
-        </div>
-
-        <div className="space-y-4">
-          <FooterHeading>{footerBlocks.jummah.heading}</FooterHeading>
-          <address className="not-italic leading-relaxed">
-            <Lines lines={footerBlocks.jummah.lines} />
-          </address>
-          <dl className="text-sm">
-            <dt className="text-pine-300">Website:</dt>
-            <dd>
-              <a href={site.website.href} className="inline-flex min-h-8 items-center hover:text-gold-200">
-                {site.website.label}
+        <div>
+          <Heading>Contact</Heading>
+          <ul className="mt-2 grid">
+            <li>
+              <a href={site.phone.href} className="inline-flex min-h-10 items-center hover:text-gold-200">
+                Phone · {site.phone.label}
               </a>
-            </dd>
-          </dl>
+            </li>
+            <li>
+              <a
+                href={site.whatsapp.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center hover:text-gold-200"
+              >
+                WhatsApp · {site.whatsapp.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a href={site.email.href} className="inline-flex min-h-10 items-center break-all hover:text-gold-200">
+                {site.email.label}
+              </a>
+            </li>
+          </ul>
         </div>
+
+        <nav aria-label="Footer">
+          <Heading>Explore</Heading>
+          <ul className="mt-2 grid grid-cols-2 gap-x-4 lg:grid-cols-1">
+            {explore.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-flex min-h-10 items-center text-[#e9e2d2] hover:text-gold-200">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Container>
 
-      <div className="relative border-t border-ivory/10">
-        <Container className="flex flex-col items-center justify-between gap-4 py-6 text-center text-sm text-pine-200 sm:flex-row sm:text-left">
+      <Container className="mt-14">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gold-200/18 pt-6 pr-16 text-[0.8125rem] text-teal-200 sm:pr-0">
           <p>
-            Muallim Academy Copyright {COPYRIGHT_YEAR} - All Rights Reserved | Designed By{" "}
+            © {COPYRIGHT_YEAR} Muallim Academy · Designed by{" "}
             <a href={site.credits.designedBy.href} className="underline-offset-4 hover:text-gold-200 hover:underline">
               {site.credits.designedBy.label}
             </a>{" "}
-            | Managed By{" "}
+            and managed by{" "}
             <a href={site.credits.managedBy.href} className="underline-offset-4 hover:text-gold-200 hover:underline">
               {site.credits.managedBy.label}
             </a>
           </p>
-          <a
-            href="#top"
-            className="grid size-11 shrink-0 place-items-center rounded-full border border-ivory/20 hover:border-gold-300 hover:text-gold-200"
-          >
-            <Icon name="chevronDown" className="size-5 rotate-180" />
-            <span className="sr-only">Back to top</span>
+          <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 text-gold-200 hover:text-[#fff3cf]">
+            Back to top <Icon name="arrowUp" className="size-4" />
           </a>
-        </Container>
-      </div>
+        </div>
+      </Container>
     </footer>
   );
 }

@@ -1,79 +1,50 @@
-import Link from "next/link";
-import { donationHref, site } from "@/content/site";
-import { formatTime, getPrayerTimes } from "@/lib/prayer-times";
-import { Icon } from "../icons";
-import { PrayerTimesPopover } from "./prayer-times-popover";
-import { SocialLinks } from "./social-links";
+import { site } from "@/content/site";
+import { formatShort, getPrayerTimes } from "@/lib/prayer-times";
+import { Container } from "../ui";
 
+/** Thin utility bar: today's Harrow prayer times, phone and email. */
 export async function TopBar() {
   const today = await getPrayerTimes();
   const t = today?.times;
   const rows = t
     ? [
-        { name: "Fajr", time: formatTime(t.fajr) },
-        { name: "Sunrise", time: formatTime(t.sunrise) },
-        { name: "Dhuhr", time: formatTime(t.dhuhr) },
-        { name: "Asr", time: formatTime(t.asr) },
-        { name: "Maghrib", time: formatTime(t.maghrib) },
-        { name: "Isha", time: formatTime(t.isha) },
+        { name: "Sunrise", time: t.sunrise },
+        { name: "Dhuhr", time: t.dhuhr },
+        { name: "Asr", time: t.asr },
+        { name: "Maghrib", time: t.maghrib },
+        { name: "Isha", time: t.isha },
       ]
     : [];
-  const dateLabel = today
-    ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(
-        new Date(`${today.date}T12:00:00Z`),
-      )
-    : "";
 
   return (
-    <div className="relative z-40 bg-pine-950 text-[0.8125rem] text-pine-50">
-      <div className="mx-auto flex min-h-11 w-full max-w-7xl items-center justify-between gap-x-6 gap-y-1 px-5 py-1.5 sm:px-8">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-0.5">
-          {t ? (
-            <>
-              <p className="inline-flex items-center gap-1.5">
-                <Icon name="sunrise" className="size-4 text-gold-300" />
-                Sunrise At: {formatTime(t.sunrise)}
-              </p>
-              <p className="inline-flex items-center gap-1.5">
-                <Icon name="sunset" className="size-4 text-gold-300" />
-                Sunset At: {formatTime(t.sunset)}
-              </p>
-            </>
-          ) : null}
-          <PrayerTimesPopover rows={rows} dateLabel={dateLabel} />
-        </div>
-
-        <div className="flex shrink-0 items-center gap-x-5">
-          <div className="hidden items-center gap-2 lg:flex">
-            <span>Follow Us:</span>
-            <SocialLinks size="sm" />
+    <div className="border-b border-gold-400/20 bg-teal-950 text-[0.8125rem] text-teal-100">
+      <Container className="flex flex-wrap items-center justify-between gap-x-7 gap-y-2 py-2.5">
+        {rows.length ? (
+          <div className="flex flex-wrap items-center gap-x-[22px] gap-y-1.5">
+            <p className="text-[0.6875rem] font-semibold tracking-[0.14em] text-gold-200 uppercase">
+              Today in Harrow
+            </p>
+            <dl className="contents">
+              {rows.map((r) => (
+                <div key={r.name} className="flex gap-1.5">
+                  <dt>{r.name}</dt>
+                  <dd className="font-semibold text-ivory tabular-nums">
+                    <time dateTime={r.time}>{formatShort(r.time)}</time>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <a href={site.phone.href} className="hidden items-center gap-1.5 hover:text-gold-200 md:inline-flex">
-            <Icon name="phone" className="size-4 text-gold-300" />
+        ) : null}
+        <div className="hidden flex-wrap items-center gap-x-[22px] gap-y-1.5 sm:flex">
+          <a href={site.phone.href} className="hover:text-gold-200">
             {site.phone.label}
           </a>
-          <a
-            href={site.whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 hover:text-gold-200 md:inline-flex"
-          >
-            <Icon name="whatsapp" className="size-4 text-gold-300" />
-            <span className="sr-only">WhatsApp us (opens in a new tab)</span>
-          </a>
-          <a href={site.email.href} className="hidden items-center gap-1.5 hover:text-gold-200 xl:inline-flex">
-            <Icon name="mail" className="size-4 text-gold-300" />
+          <a href={site.email.href} className="hover:text-gold-200">
             {site.email.label}
           </a>
-          <Link
-            href={donationHref}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-gold-400 px-4 font-semibold text-pine-950 transition hover:bg-gold-300 hover:shadow-[0_0_0_4px_rgb(212_177_94/0.25)]"
-          >
-            <Icon name="heart" className="size-4" />
-            Donation
-          </Link>
         </div>
-      </div>
+      </Container>
     </div>
   );
 }

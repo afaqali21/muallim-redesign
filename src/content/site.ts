@@ -8,7 +8,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://muallimaca
 export const site = {
   name: "Muallim Academy",
   phone: { label: "+44 7476 999283", href: "tel:+447476999283" },
-  whatsapp: { label: "0208 427 0020", href: "https://wa.me/+442084270020" },
+  whatsapp: { label: "0208 427 0020", href: "https://wa.me/442084270020" },
   email: { label: "admin@muallimacademy.org", href: "mailto:admin@muallimacademy.org" },
   charityNumber: "1142455",
   website: { label: "www.muallimacademy.org", href: "https://www.muallimacademy.org/" },
@@ -41,16 +41,17 @@ export const footerBlocks = {
 
 export type NavItem = { label: string; href: string };
 
-/** Header navigation, in live-site order. */
+/** Header navigation (order from the redesign brief). Donate and Register Now are buttons. */
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Adults Quran Class", href: "/adults-quran-class/" },
   { label: "Madrasa", href: "/madrasa/" },
-  { label: "Volunteering", href: "/volunteering/" },
-  { label: "Funeral Advice", href: "/funeral-advice/" },
+  { label: "Adults Quran Class", href: "/adults-quran-class/" },
   { label: "Jummah Prayer", href: "/jummah-prayer/" },
-  { label: "Register Now", href: "/register-now/" },
+  { label: "Funeral Advice", href: "/funeral-advice/" },
+  { label: "Volunteering", href: "/volunteering/" },
   { label: "Contact Us", href: "/contact-us/" },
 ];
+
+export const registerHref = "/register-now/";
 
 export const donationHref = "/online-donation/";

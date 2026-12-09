@@ -22,7 +22,6 @@ npm run dev                  # http://localhost:3000
 | `npm run build` / `npm start` | Production build / serve it |
 | `npm run lint` · `npm run typecheck` | ESLint · TypeScript |
 | `npm run prayer-times` | Refresh `src/content/prayer-times.json` (next 12 months, from Aladhan) |
-| `npm run placeholders` | Regenerate the placeholder illustrations in `public/images/illustrations` |
 
 Requires Node.js 20.9+.
 
@@ -76,10 +75,20 @@ statically prerendered and refreshed every 30 minutes so the prayer times stay c
   `enabled: true` and update the text to show one.
 
 ### Images
-All images are listed in `src/content/images.ts`. To use a real photo, put it in `/public/images/…`, then change
-that entry's `src`, `width`, `height` and `alt`. JPG/PNG/WebP files are optimised automatically. The current
-illustrations are generated placeholders (`npm run placeholders`) that share one palette and style. The logo is the
-original `M-logo.png`, downloaded to `public/images/brand/`.
+All images are listed in `src/content/images.ts`. The photos in `public/images/photos/` are free CC0 / public-domain
+stock (sources in [docs/image-credits.md](docs/image-credits.md)). To use the academy's own photos, replace a file, or
+put a new one in `/public/images/photos/` and change that entry's `src`, `width`, `height` and `alt`. JPG/PNG/WebP
+files are optimised automatically. Subject, prayer-time and donation icons are gold eight-point-star medallions drawn
+in code (`Medallion` in `src/components/ui.tsx`). The logo is the original `M-logo.png`, in `public/images/brand/`.
+
+### Design
+Source: design/muallim-home-design.html. Deep teal (#0b3b36 / #062421), ivory, sand and gold; tokens in `src/app/globals.css`.
+Cormorant Garamond headings, Manrope body text, Amiri for Arabic words (next/font). Shared pieces: `PageHero`
+(src/components/page-hero.tsx), `SubjectGrid`, `FeesTable`, `TermTimeline`, `CtaPanel`, `LocationCard` (src/components/sections.tsx),
+and the star motif / rotating `Medallion` (src/components/ui.tsx). Times, fees, terms and addresses live in
+`src/content/programmes.ts`. Motion is CSS only and switches off for prefers-reduced-motion; add `.calm` to a page to keep it still.
+Prayer times come from the Aladhan API (Harrow, method 15) with `src/content/prayer-times.json` as the fallback
+(set PRAYER_TIMES_SOURCE=json to use only the file).
 
 ### Prayer times
 `src/lib/prayer-times.ts` provides today's times (Europe/London) to the top bar ("Sunrise At", "Sunset At" and the
@@ -138,7 +147,7 @@ the clean path. No `/mualim-dev/` route or redirect exists, so those old paths r
 ## Quality notes
 
 - **Motion:** all CSS, defined at the end of `src/app/globals.css`, with no animation JavaScript.
-  - On page load, headings rise into place, buttons fade in and the hero illustration floats gently. The background pattern drifts very slowly.
+  - On page load, headings rise into place, buttons fade in and the hero photo floats gently. The background pattern drifts very slowly.
   - Sections, cards and list items fade up as they scroll into view, using CSS scroll-driven animations. Browsers without support just show the content.
   - The header gains a shadow after scrolling, and buttons and tiles react on hover.
   - Everything is disabled when the visitor's system asks for reduced motion.

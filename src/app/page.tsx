@@ -1,9 +1,23 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Icon } from "@/components/icons";
-import { ButtonLink, Card, Container, Illustration, Ornament, Section, SmartLink } from "@/components/ui";
-import { images } from "@/content/images";
+import { Header } from "@/components/layout/header";
+import { CtaPanel, SubjectGrid } from "@/components/sections";
+import {
+  ArchEdge,
+  Badge,
+  Button,
+  Card,
+  Container,
+  Eyebrow,
+  GirihPattern,
+  Medallion,
+  Rosette,
+  Section,
+  SectionTitle,
+  SmartLink,
+  TextLink,
+} from "@/components/ui";
 import { notices } from "@/content/notices";
+import { jummah, subjects } from "@/content/programmes";
+import { SITE_URL, donationHref, registerHref, site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -11,281 +25,307 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
-const subjects = [
-  { label: "QAIDA", image: images.qaida },
-  { label: "QURAN", image: images.quran },
-  { label: "TAJWEED", image: images.tajweed },
-  { label: "ARABIC", image: images.arabic },
-  { label: "ISLAMIC STUDIES", image: images.islamicStudies },
-];
+/** Structured data so search engines understand the charity. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: site.name,
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/images/brand/muallim-academy-logo.png`,
+  description: "Muallim Academy is an Islamic based education centre in Harrow.",
+  telephone: "+447476999283",
+  email: "admin@muallimacademy.org",
+  identifier: { "@type": "PropertyValue", propertyID: "Registered Charity Number (England & Wales)", value: site.charityNumber },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "124 City Road",
+    addressLocality: "London",
+    postalCode: "EC1V 2NX",
+    addressCountry: "GB",
+  },
+  location: [
+    {
+      "@type": "Place",
+      name: "Harrow High School (Madrasa)",
+      address: { "@type": "PostalAddress", streetAddress: "Gayton Road", addressLocality: "Harrow", postalCode: "HA1 2JG", addressCountry: "GB" },
+    },
+    {
+      "@type": "Place",
+      name: "Victoria Hall (Jummah & Adults Quran Class)",
+      address: { "@type": "PostalAddress", streetAddress: "1-3 St Johns Rd", addressLocality: "Harrow", postalCode: "HA1 6QT", addressCountry: "GB" },
+    },
+  ],
+  sameAs: site.social.map((s) => s.href),
+};
 
-const quickLinks = [
-  { label: "Madrasa", href: "/madrasa/", image: images.madrasa },
-  { label: "Jumma prayer", href: "/jummah-prayer/", image: images.jummahPrayer },
-  { label: "Adult Quran Class", href: "/adults-quran-class/", image: images.adultsQuranClass },
-  { label: "Volunteering", href: "/volunteering/", image: images.volunteering },
-  { label: "Funeral", href: "/funeral-advice/", image: images.funeralAdvice },
-  { label: "Donation", href: "/online-donation/", image: images.donation },
-];
+const marquee = [...subjects.map((s) => s.name), "Seerah", "Fiqh", "Aqeedah"];
 
 export default function HomePage() {
   const { announcement, eid, adultClassOnHold } = notices;
 
   return (
     <>
-      {/* 1 · Announcement banner (hidden on the live site — see src/content/notices.ts) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* Announcement banner (hidden on the live site — see src/content/notices.ts) */}
       {announcement.enabled ? (
-        <section aria-labelledby="announcement" className="bg-gold-100 py-10 text-center">
+        <section aria-labelledby="announcement" className="bg-sand py-10 text-center">
           <Container>
-            <h2 id="announcement" className="text-3xl font-semibold sm:text-4xl">
+            <h2 id="announcement" className="text-4xl">
               {announcement.title}
             </h2>
-            <p className="mt-1 font-semibold tracking-[0.2em] text-gold-700">{announcement.subtitle}</p>
-            <blockquote className="mx-auto mt-4 max-w-xl text-lg text-stone">
+            <Eyebrow className="mt-2">{announcement.subtitle}</Eyebrow>
+            <blockquote className="mx-auto mt-4 max-w-xl font-display text-xl text-muted italic">
               <p>{announcement.quote}</p>
-              <footer className="mt-2 text-sm font-semibold text-pine-800">{announcement.source}</footer>
+              <footer className="mt-2 font-sans text-sm font-semibold text-teal-900 not-italic">{announcement.source}</footer>
             </blockquote>
           </Container>
         </section>
       ) : null}
 
-      {/* 2 · Hero */}
-      <section aria-labelledby="hero-title" className="relative overflow-hidden bg-pine-900 text-ivory">
-        <div aria-hidden className="bg-geometric motion-drift absolute inset-0 opacity-70" />
-        <div aria-hidden className="absolute -left-40 -bottom-20 size-[32rem] rounded-full bg-[radial-gradient(closest-side,rgb(29_110_98/0.55),transparent)]" />
-        <Container className="relative grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <Ornament className="mb-6" />
-            <h1 id="hero-title" className="motion-rise text-5xl leading-[1.05] font-semibold tracking-tight text-ivory sm:text-7xl">
-              MUALLIM
-              <span className="block text-gold-200">ACADEMY</span>
+      {/* Hero */}
+      <section aria-labelledby="hero-title" className="relative overflow-hidden bg-hero text-ivory">
+        <GirihPattern />
+        <Header />
+
+        <Container className="relative flex flex-wrap items-center gap-14 pt-10 pb-28 sm:pt-14 sm:pb-[120px]">
+          <div className="min-w-0 flex-[1_1_520px]">
+            <p className="up inline-flex items-center gap-2.5 rounded-full border border-gold-200/35 px-4 py-2 text-xs tracking-[0.2em] text-gold-200 uppercase">
+              <span aria-hidden className="glow size-[7px] rounded-full bg-gold-200" />
+              Islamic education in Harrow
+            </p>
+            <h1 id="hero-title" className="up-h d1 mt-7 text-[clamp(3.25rem,7vw,6rem)] leading-[0.98] tracking-[-0.01em] text-ivory">
+              Rooted in the Quran.
+              <br />
+              <span className="font-medium text-gold-200 italic">Raised for life.</span>
             </h1>
-            <div className="motion-fade-up mt-10 flex flex-wrap gap-3" style={{ ["--delay" as string]: "180ms" }}>
-              <ButtonLink href="/register-now/" variant="gold">
-                Register Now
-              </ButtonLink>
-              <ButtonLink href="/online-donation/" variant="light" icon="heart">
-                Donation
-              </ButtonLink>
+            <p className="up d2 mt-7 max-w-[540px] text-lg leading-[1.7] text-teal-100">
+              Our Islamic Studies curriculum goes beyond memorisation — nurturing understanding of Seerah, Fiqh and
+              Aqeedah so every student carries their faith with knowledge and confidence.
+            </p>
+            <div className="up d3 mt-10 flex flex-wrap gap-3.5">
+              <Button href={registerHref} size="lg" arrow>
+                Register your child
+              </Button>
+              <Button href={donationHref} size="lg" variant="ghost">
+                Support with a donation
+              </Button>
+            </div>
+            <dl className="up d4 mt-14 flex flex-wrap gap-9 border-t border-gold-200/18 pt-7">
+              {[
+                ["5", "Core subjects"],
+                ["Weekly", "Jummah at Victoria Hall"],
+                ["All ages", "Children & adult classes"],
+              ].map(([value, label]) => (
+                <div key={label} className="flex flex-col-reverse">
+                  <dt className="text-[0.8125rem] text-teal-200">{label}</dt>
+                  <dd className="font-display text-[2.125rem] text-gold-200">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="up d2 relative flex min-w-0 flex-[1_1_400px] justify-center">
+            <Medallion arabic="اقْرَأْ" label="Read" className="max-w-[480px]">
+              <SmartLink
+                href="/jummah-prayer/"
+                className="bob absolute right-[-8px] bottom-[4%] min-w-[200px] rounded-[18px] bg-ivory/[0.96] px-5 py-[18px] text-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.5)]"
+              >
+                <span className="block text-[0.6875rem] font-bold tracking-[0.18em] text-gold-700 uppercase">
+                  This Friday · Jummah
+                </span>
+                <span className="mt-2.5 flex gap-5">
+                  <span>
+                    <span className="block font-display text-[1.75rem] leading-none font-bold">{jummah.khutba}</span>
+                    <span className="text-xs text-muted">Khutba</span>
+                  </span>
+                  <span>
+                    <span className="block font-display text-[1.75rem] leading-none font-bold">{jummah.jamaah}</span>
+                    <span className="text-xs text-muted">Jamā’ah</span>
+                  </span>
+                </span>
+                <span className="mt-2.5 block text-xs text-muted">Victoria Hall, Harrow</span>
+              </SmartLink>
+            </Medallion>
+          </div>
+        </Container>
+
+        <ArchEdge />
+      </section>
+
+      {/* Eid prayer notice (hidden on the live site — see src/content/notices.ts) */}
+      {eid.enabled ? (
+        <Section labelledBy="eid-title" className="!pb-0">
+          <Card className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="eid-title" className="text-4xl">
+                {eid.title}
+              </h2>
+              <p className="mt-2 text-muted">{eid.date}</p>
+              <p className="mt-1 font-display text-2xl font-semibold text-teal-900">{eid.time}</p>
+              <Eyebrow className="mt-1">{eid.note}</Eyebrow>
+            </div>
+            <TextLink href={eid.location.href}>{eid.location.label}</TextLink>
+          </Card>
+        </Section>
+      ) : null}
+
+      {/* Subjects marquee */}
+      <div className="overflow-hidden border-b border-line py-[26px]" aria-label="Subjects we teach" role="region">
+        <div className="track flex w-max gap-12 font-display text-[1.875rem] whitespace-nowrap text-teal-900 italic">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex gap-12" aria-hidden={copy === 1 ? true : undefined}>
+              {marquee.map((m) => (
+                <span key={m} className="flex gap-12">
+                  <span>{m}</span>
+                  <span aria-hidden className="text-gold-400 not-italic">
+                    ✦
+                  </span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Madrasa subjects */}
+      <section id="madrasa" aria-labelledby="madrasa-title">
+        <Container className="pt-24 pb-20 sm:pt-[120px] sm:pb-[100px]">
+          <div className="rv flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
+            <div className="max-w-[640px]">
+              <Eyebrow>Our Madrasa</Eyebrow>
+              <h2 id="madrasa-title" className="mt-4 text-[clamp(2.5rem,5vw,4rem)] leading-[1.02]">
+                A complete path, from the first letter to lifelong understanding.
+              </h2>
+            </div>
+            <div className="max-w-[380px]">
+              <p className="leading-[1.7] text-muted">Classes held at Harrow High School, Gayton Road, Harrow HA1 2JG.</p>
+              <TextLink href="/madrasa/" className="mt-2">
+                Learn more about our Madrasa
+              </TextLink>
             </div>
           </div>
-          <div className="motion-float relative mx-auto hidden w-full max-w-lg sm:block">
-            <div aria-hidden className="absolute -inset-3 rounded-[2rem] border border-gold-400/40" />
-            <Illustration image={images.hero} priority sizes="(min-width: 1024px) 512px, 90vw" rounded="rounded-[1.75rem]" />
+          <div className="mt-16">
+            <SubjectGrid />
           </div>
         </Container>
       </section>
 
-      {/* 3 · Eid prayer notice (hidden on the live site — see src/content/notices.ts) */}
-      {eid.enabled ? (
-        <section aria-labelledby="eid-title" className="bg-sand py-12">
-          <Container>
-            <Card className="flex flex-col gap-6 border-gold-300 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 id="eid-title" className="text-2xl font-semibold sm:text-3xl">
-                  {eid.title}
-                </h2>
-                <p className="mt-2 text-stone">{eid.date}</p>
-                <p className="mt-1 text-xl font-semibold text-pine-800">{eid.time}</p>
-                <p className="mt-1 text-sm font-semibold tracking-wide text-gold-700">{eid.note}</p>
-              </div>
-              <SmartLink
-                href={eid.location.href}
-                className="inline-flex items-center gap-2 font-semibold text-pine-800 underline decoration-gold-500 underline-offset-4"
-              >
-                <Icon name="pin" className="size-5" />
-                {eid.location.label}
-              </SmartLink>
-            </Card>
-          </Container>
-        </section>
-      ) : null}
-
-      {/* 4 · Islamic Studies intro */}
-      <Section tone="ivory" className="bg-geometric">
-        <div className="mx-auto max-w-3xl text-center">
-          <Ornament className="mx-auto mb-6" />
-          <p className="font-display text-2xl leading-snug text-pine-900 sm:text-3xl">
-            Within Islamic Studies, our curriculum extends beyond mere memorisation to delve into the profound
-            understanding of Seerah, Fiqh, and Aqeedah, fostering a holistic grasp of Islamic principles
-          </p>
-        </div>
-        <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {subjects.map((s, i) => (
-            <li
-              key={s.label}
-              className={`group rounded-[var(--radius-card)] border border-pine-100 bg-white p-4 text-center shadow-sm ${
-                i === subjects.length - 1 ? "col-span-2 sm:col-span-1" : ""
-              }`}
-            >
-              <Image
-                src={s.image.src}
-                alt={s.image.alt}
-                width={s.image.width}
-                height={s.image.height}
-                sizes="(min-width: 1024px) 200px, 45vw"
-                className="mx-auto aspect-square w-full max-w-40 rounded-2xl object-cover transition duration-500 group-hover:scale-105 group-hover:-rotate-2"
-              />
-              <p className="mt-4 text-sm font-bold tracking-[0.14em] text-pine-800">{s.label}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10 text-center">
-          <ButtonLink href="/madrasa/" variant="pine" srContext="about our Madrasa">
-            LEARN MORE
-          </ButtonLink>
-        </div>
-      </Section>
-
-      {/* 5 · Adult class on-hold notice (hidden on the live site) */}
+      {/* Adult class on-hold notice (hidden on the live site) */}
       {adultClassOnHold.enabled ? (
-        <div className="bg-gold-100 py-8 text-center">
+        <div role="status" className="bg-gold-100 py-8 text-center">
           <Container>
-            <h2 className="text-xl font-semibold sm:text-2xl">{adultClassOnHold.lines.join(" ")}</h2>
+            <p className="font-display text-2xl font-semibold text-teal-900">{adultClassOnHold.lines.join(" ")}</p>
           </Container>
         </div>
       ) : null}
 
-      {/* 6 · Adults Quran Class */}
-      <Section tone="sand" labelledBy="adults-title">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="order-2 lg:order-1">
-            <Illustration image={images.adultsQuranClass} sizes="(min-width: 1024px) 560px, 100vw" />
-          </div>
-          <div className="order-1 lg:order-2">
-            <Ornament className="mb-5" />
-            <h2 id="adults-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              ADULTS QURAN CLASS
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-stone">
-              join us every Tuesday evening for our Quran classes tailored specifically for adults. It’s never too
-              late to embark on a journey of learning and spiritual enrichment. Whether you’re a beginner seeking to
-              develop a foundational understanding or someone looking to deepen your existing knowledge, our classes
-              are open to individuals of all levels.
-            </p>
-            <div className="mt-8">
-              <ButtonLink href="/adults-quran-class/" variant="pine" srContext="about the Adults Quran Class">
-                LEARN MORE
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
-      </Section>
+      {/* Community programmes bento */}
+      <section id="programmes" aria-labelledby="programmes-title" className="bg-sand py-24 sm:py-[110px]">
+        <Container>
+          <SectionTitle id="programmes-title" center eyebrow="For the whole community" title="More than a madrasa." />
 
-      {/* 7 · Jummah prayer */}
-      <Section tone="pine" labelledBy="jummah-title">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <p className="text-lg leading-relaxed text-pine-100">
-              We are pleased to invite the entire community to join us for Jummah prayers at Victoria Hall in Harrow.
-            </p>
-            <h2 id="jummah-title" className="mt-6 text-4xl font-semibold tracking-tight text-ivory sm:text-5xl">
-              Jamā’ah Prayer
-            </h2>
-            <div className="mt-8">
-              <ButtonLink href="/jummah-prayer/" variant="gold" srContext="about Jummah Prayer">
-                LEARN MORE
-              </ButtonLink>
-            </div>
-          </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {[
-              { label: "KHUTBA", time: "12:15 PM", image: images.khutba },
-              { label: "Jamā’ah", time: "12:45 PM", image: images.jamaah },
-            ].map((slot) => (
-              <li key={slot.label} className="rounded-[var(--radius-card)] bg-ivory p-5 text-pine-950">
-                <Image
-                  src={slot.image.src}
-                  alt={slot.image.alt}
-                  width={slot.image.width}
-                  height={slot.image.height}
-                  sizes="(min-width: 640px) 260px, 90vw"
-                  className="aspect-[4/3] w-full rounded-2xl object-cover"
-                />
-                <h3 className="mt-5 font-sans text-sm font-bold tracking-[0.16em] text-gold-700">{slot.label}</h3>
-                <p className="font-display text-4xl font-semibold text-pine-900">{slot.time}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      {/* 8 · Funeral Advice & Volunteering */}
-      <Section tone="ivory">
-        <div className="grid gap-6 md:grid-cols-2">
-          {[
-            {
-              id: "funeral-title",
-              title: "FUNERAL ADVICE",
-              text: "Funeral arrangements, including body preparation, transportation, and burial, are facilitated once the necessary burial documents are obtained…",
-              href: "/funeral-advice/",
-              image: images.funeralAdvice,
-              sr: "about Funeral Advice",
-            },
-            {
-              id: "volunteering-title",
-              title: "Volunteering",
-              text: "We need volunteers to lend a helping hand in setting up one hour before Jummah prayers each week. Your assistance in preparing the…",
-              href: "/volunteering/",
-              image: images.volunteering,
-              sr: "about Volunteering",
-            },
-          ].map((card) => (
-            <article
-              key={card.id}
-              aria-labelledby={card.id}
-              className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-pine-100 bg-white shadow-sm"
+          <div className="mt-14 flex flex-wrap gap-[18px]">
+            {/* Jummah feature */}
+            <Card
+              as="article"
+              dark
+              className="relative flex min-h-[520px] min-w-0 flex-[1_1_380px] flex-col overflow-hidden rounded-[28px] !px-9 !py-10"
             >
-              <Illustration image={card.image} rounded="" sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[3/2]" />
-              <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <h2 id={card.id} className="text-2xl font-semibold sm:text-3xl">
-                  {card.title}
-                </h2>
-                <p className="mt-3 flex-1 leading-relaxed text-stone">{card.text}</p>
-                <div className="mt-6">
-                  <ButtonLink href={card.href} variant="outline" srContext={card.sr}>
-                    READ MORE
-                  </ButtonLink>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </Section>
+              <Rosette className="-top-40 -right-[200px] size-[520px] opacity-[0.18]" />
+              <Eyebrow dark className="relative">
+                Jamā’ah Prayer
+              </Eyebrow>
+              <h3 className="relative mt-[18px] text-5xl leading-[1.02] text-ivory">Join us for Jummah every Friday.</h3>
+              <p className="relative mt-[18px] max-w-[400px] leading-[1.7] text-teal-100">
+                The whole community is welcome for Friday prayers at Victoria Hall, Harrow HA1 6QT.
+              </p>
+              <dl className="relative mt-auto flex flex-wrap gap-3.5 pt-10">
+                {[
+                  [jummah.khutba, "Khutba"],
+                  [jummah.jamaah, "Jamā’ah"],
+                ].map(([time, label]) => (
+                  <div key={label} className="flex flex-[1_1_120px] flex-col-reverse rounded-[18px] border border-gold-200/35 px-5 py-[18px]">
+                    <dt className="mt-1.5 text-[0.8125rem] text-teal-100">{label}</dt>
+                    <dd className="font-display text-[2.5rem] leading-none font-bold text-gold-200">{time}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Button href="/jummah-prayer/" size="sm" srContext="about Jummah Prayer" className="relative mt-[22px] self-start">
+                Learn more
+              </Button>
+            </Card>
 
-      {/* 9 · Our Madrassa quick links */}
-      <Section tone="sand" labelledBy="our-madrassa">
-        <div className="text-center">
-          <Ornament className="mx-auto mb-5" />
-          <h2 id="our-madrassa" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            OUR MADRASSA
-          </h2>
-          <p className="mt-2 text-sm font-bold tracking-[0.25em] text-gold-700">MUALLIM ACADEMY</p>
-        </div>
-        <ul className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
-          {quickLinks.map((q) => (
-            <li key={q.href}>
-              <Link
-                href={q.href}
-                className="group block h-full overflow-hidden rounded-[var(--radius-card)] border border-pine-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-pine-900/10"
-              >
-                <Image
-                  src={q.image.src}
-                  alt=""
-                  width={q.image.width}
-                  height={q.image.height}
-                  sizes="(min-width: 1024px) 360px, 50vw"
-                  className="aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="flex items-center justify-between gap-2 p-4 sm:p-5">
-                  <h3 className="text-lg font-semibold sm:text-xl">{q.label}</h3>
-                  <Icon name="arrowRight" className="size-5 shrink-0 text-gold-600 transition group-hover:translate-x-1" />
+            <div className="flex min-w-0 flex-[1.5_1_520px] flex-col gap-[18px]">
+              <div className="flex flex-wrap gap-[18px]">
+                <Card as="article" className="flex min-w-0 flex-[1_1_260px] flex-col gap-3.5 rounded-[28px] !px-8 !py-[34px]">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Eyebrow className="tracking-[0.2em]">Adults Quran Class</Eyebrow>
+                    <Badge>Tuesday evenings</Badge>
+                  </div>
+                  <h3 className="text-[2.125rem] leading-[1.05]">It’s never too late to begin.</h3>
+                  <p className="text-[0.9375rem] leading-[1.7] text-muted">
+                    Weekly classes for adults at every level — from complete beginners to those deepening their knowledge.
+                  </p>
+                  <TextLink href="/adults-quran-class/" srContext="about the Adults Quran Class" className="mt-auto">
+                    Learn more
+                  </TextLink>
+                </Card>
+
+                <Card as="article" className="flex min-w-0 flex-[1_1_260px] flex-col gap-3.5 rounded-[28px] !px-8 !py-[34px]">
+                  <Eyebrow className="tracking-[0.2em]">Volunteering</Eyebrow>
+                  <h3 className="text-[2.125rem] leading-[1.05]">Give one hour a week.</h3>
+                  <p className="text-[0.9375rem] leading-[1.7] text-muted">
+                    Help us set up the hall one hour before Jummah each week and share in the reward.
+                  </p>
+                  <TextLink href="/volunteering/" srContext="about Volunteering" className="mt-auto">
+                    Read more
+                  </TextLink>
+                </Card>
+              </div>
+
+              <Card as="article" className="flex flex-wrap items-center gap-x-12 gap-y-5 rounded-[28px] !px-9 !py-[34px]">
+                <div className="flex-[1_1_280px]">
+                  <Eyebrow className="tracking-[0.2em]">Funeral Advice</Eyebrow>
+                  <h3 className="mt-2.5 text-[2.125rem] leading-[1.05]">Guidance when you need it most.</h3>
                 </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
+                <p className="flex-[2_1_380px] text-[0.9375rem] leading-[1.7] text-muted">
+                  We help families with body preparation, transport and burial arrangements, which proceed once the
+                  required burial documents are obtained.
+                </p>
+                <Button href="/funeral-advice/" variant="outline" size="sm" srContext="about Funeral Advice">
+                  Read more
+                </Button>
+              </Card>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Donate CTA */}
+      <section id="donate" aria-labelledby="donate-title" className="px-0 py-24 sm:py-[110px]">
+        <Container>
+          <CtaPanel
+            id="donate-title"
+            eyebrow="Sadaqah Jariyah"
+            title="Every letter they learn is a reward that keeps giving."
+            actions={
+              <>
+                <Button href={donationHref} size="lg">
+                  Donate now
+                </Button>
+                <Button href={registerHref} size="lg" variant="ghost">
+                  Register Now
+                </Button>
+              </>
+            }
+            footnote={`Registered charity no. ${site.charityNumber}`}
+          >
+            <p>Your donation keeps classes, Jummah and community services running in Harrow.</p>
+          </CtaPanel>
+        </Container>
+      </section>
     </>
   );
 }
+

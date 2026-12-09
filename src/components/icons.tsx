@@ -89,6 +89,64 @@ const paths = {
       <path d="M3 10 12 4l9 6M5 10v8m4-8v8m6-8v8m4-8v8M3 21h18" />
     </g>
   ),
+  bookOpen: (
+    <g {...stroke}>
+      <path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5z" />
+      <path d="M12 6.5v13M6 8.5c1.5-.1 2.8.1 4 .6M6 11.5c1.5-.1 2.8.1 4 .6M14 9.1c1.2-.5 2.5-.7 4-.6M14 12.1c1.2-.5 2.5-.7 4-.6" />
+    </g>
+  ),
+  letters: (
+    <g {...stroke}>
+      <path d="M6 4.5v10" />
+      <path d="M10 12.5c0 2.2 1.8 3.5 4.5 3.5s4.5-1.3 4.5-3.5" />
+      <circle cx="14.5" cy="19.5" r=".6" fill="currentColor" />
+      <path d="M3 21h18" />
+    </g>
+  ),
+  waves: (
+    <g {...stroke}>
+      <rect x="3" y="6" width="8" height="12" rx="1.5" />
+      <path d="M14.5 9.5a3.5 3.5 0 0 1 0 5M17 7.5a6.5 6.5 0 0 1 0 9M19.5 5.5a9.5 9.5 0 0 1 0 13" />
+    </g>
+  ),
+  pen: (
+    <g {...stroke}>
+      <path d="M16.5 3.5 20.5 7.5 9 19H5v-4z" />
+      <path d="M14 6l4 4M3 21.5c3-1 5.5-1 8 0s5 1 8 0" />
+    </g>
+  ),
+  lantern: (
+    <g {...stroke}>
+      <path d="M12 2v2.5M9 6.5 12 4.5l3 2" />
+      <path d="M8 6.5h8l1.5 4.5-1.5 7.5H8L6.5 11z" />
+      <path d="M12 9.5c1.3 1.6 1.3 3.4 0 5-1.3-1.6-1.3-3.4 0-5zM9.5 18.5h5l-1 2.5h-3z" />
+    </g>
+  ),
+  minbar: (
+    <g {...stroke}>
+      <path d="M3 21v-3h3v-3h3v-3h3V8h5v13z" />
+      <path d="M14.5 8a2.5 2.5 0 0 1 5 0M14.5 8V5.5M3 18l9-10" />
+    </g>
+  ),
+  rows: (
+    <g {...stroke}>
+      <path d="M4 20V9.5a3 3 0 0 1 6 0V20zM14 20V9.5a3 3 0 0 1 6 0V20z" />
+      <path d="M7 12.5v.01M17 12.5v.01M2 21h20" />
+    </g>
+  ),
+  gift: (
+    <g {...stroke}>
+      <rect x="3.5" y="8.5" width="17" height="4" rx="1" />
+      <path d="M5 12.5V20h14v-7.5M12 8.5V20" />
+      <path d="M12 8.5C10.5 5 7 5 7 7s3.5 1.5 5 1.5zM12 8.5C13.5 5 17 5 17 7s-3.5 1.5-5 1.5z" />
+    </g>
+  ),
+  card: (
+    <g {...stroke}>
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <path d="M2.5 9.5h19M6 15h4" />
+    </g>
+  ),
   facebook: (
     <path
       fill="currentColor"
@@ -112,6 +170,25 @@ const paths = {
     <g {...stroke}>
       <path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.3z" />
       <path d="M9 8.6c0 3.3 2.7 6.2 6.2 6.4l.9-1.6-1.9-1-1 .8a4.6 4.6 0 0 1-2.4-2.4l.8-1-1-1.9z" />
+    </g>
+  ),
+  copy: (
+    <g {...stroke}>
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </g>
+  ),
+  arrowUp: <path {...stroke} d="M12 19V5m-6 6 6-6 6 6" />,
+  door: (
+    <g {...stroke}>
+      <path d="M4 21h16M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17" />
+      <circle cx="14.5" cy="12" r="0.6" fill="currentColor" />
+    </g>
+  ),
+  doc: (
+    <g {...stroke}>
+      <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z" />
+      <path d="M14 3v5h5M8.5 13h7M8.5 17h5" />
     </g>
   ),
 } as const;

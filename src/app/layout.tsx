@@ -1,28 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Amiri, Cormorant_Garamond, Manrope } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 import { TopBar } from "@/components/layout/top-bar";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { SITE_URL } from "@/content/site";
 import "./globals.css";
 
-// Display serif for headings, a humanist sans for body text, and its Arabic
-// companion so any Arabic script renders in a matching style.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Cormorant Garamond for headings, Manrope for body text, Amiri for Arabic words.
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
-const plex = IBM_Plex_Sans({
-  variable: "--font-plex",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-plex-arabic",
+const amiri = Amiri({
+  variable: "--font-amiri",
   subsets: ["arabic"],
-  weight: ["400", "600"],
+  weight: ["400"],
   display: "swap",
   preload: false,
 });
@@ -34,25 +34,29 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b3b36",
+  themeColor: "#062421",
 };
 
+/**
+ * The navigation is rendered inside each page's dark hero (PageHero / the homepage hero),
+ * as in the design, so it is not part of this layout.
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" id="top" className={`${fraunces.variable} ${plex.variable} ${plexArabic.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+    <html lang="en-GB" id="top" className={`${cormorant.variable} ${manrope.variable} ${amiri.variable}`}>
+      <body className="flex min-h-dvh flex-col overflow-x-clip">
         <a
           href="#main"
-          className="sr-only z-50 rounded-full bg-gold-400 px-5 py-3 font-semibold text-pine-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-50 rounded-full bg-gold-200 px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
           Skip to content
         </a>
         <TopBar />
-        <Header />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

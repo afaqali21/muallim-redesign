@@ -1,128 +1,145 @@
-import Image from "next/image";
-import { Icon } from "@/components/icons";
-import { Card, Illustration, Ornament, PageHeader, Section, SmartLink } from "@/components/ui";
-import { images } from "@/content/images";
+import { Icon, type IconName } from "@/components/icons";
+import { CopyButton } from "@/components/interactive/copy-button";
+import { PageHero } from "@/components/page-hero";
+import { Card, Container, Eyebrow, Section, SectionTitle, SmartLink } from "@/components/ui";
 import { notices } from "@/content/notices";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ title: "Online Donation – Muallim Academy", path: "/online-donation/" });
 
 /** The live "Donate Now / Click here" button (/feepayment) forwards to this SumUp page. */
 const SUMUP_URL = "https://pay.sumup.com/r/s/QQZUCDC7";
-
 /** Same MyDona donation widget as the live site. */
 const MYDONA_URL = "https://donate.mydona.com/muallim-academy";
+const JUSTGIVING_URL = "https://www.justgiving.com/muallimacademy";
+
+const bank = [
+  { label: "Account name", value: "Muallim Academy" },
+  { label: "Bank", value: "Metro Bank" },
+  { label: "Account no.", value: "16458268", copy: true },
+  { label: "Sort code", value: "23-05-80", copy: true },
+];
+
+const impact: { icon: IconName; title: string }[] = [
+  { icon: "rows", title: "Weekly Jummah prayers" },
+  { icon: "bookOpen", title: "Free adult Quran classes" },
+  { icon: "lantern", title: "Spiritual programmes" },
+  { icon: "heart", title: "Meals for homeless people" },
+  { icon: "letters", title: "Education for young people" },
+  { icon: "users", title: "Community events" },
+];
 
 export default function OnlineDonationPage() {
   const quote = notices.donationQuote;
   return (
     <>
-      <PageHeader title="Online Donation" />
+      <PageHero
+        title="Online Donation"
+        eyebrow={`Registered charity no. ${site.charityNumber}`}
+        arabic="صدقة"
+        arabicLabel="Sadaqah"
+        intro="Welcome to our donation page, where your generosity can help us continue providing essential services to our local community. At Muallim Academy, we are committed to serving the needs of individuals and families, regardless of background or circumstance."
+      />
 
-      <Section tone="ivory" labelledBy="online-donation">
+      <Section labelledBy="give">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div>
-            <Ornament className="mb-5" />
-            <h2 id="online-donation" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              ONLINE DONATION
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-stone">
-              Welcome to our donation page, where your generosity can help us continue providing essential services to
-              our local community. At Muallim Academy, we are committed to serving the needs of individuals and
-              families, regardless of background or circumstance.
-            </p>
-            <Illustration image={images.donation} className="mt-8 hidden lg:block" sizes="(min-width: 1024px) 480px, 0px" />
+            <SectionTitle
+              id="give"
+              eyebrow="Sadaqah Jariyah"
+              title="Give online in a few moments."
+              intro="Give securely through the donation form."
+            />
+            <div className="rv mt-10 rounded-[28px] bg-teal-900 p-7 text-ivory">
+              <Eyebrow dark>Registered charity</Eyebrow>
+              <p className="mt-2 font-display text-[3rem] leading-none font-bold text-gold-200 tabular-nums">{site.charityNumber}</p>
+              <p className="mt-3 text-sm text-teal-100">Muallim Academy is a registered charity in England &amp; Wales.</p>
+            </div>
           </div>
-          <Card className="overflow-hidden border-gold-300 p-2 sm:p-3">
+          <div className="overflow-hidden rounded-[28px] border border-gold-400/60 bg-card p-2 sm:p-3">
             <iframe
               src={MYDONA_URL}
               title="Donate to Muallim Academy online"
               width="100%"
               height={560}
-              className="block h-[640px] w-full rounded-2xl border-0 sm:h-[560px]"
+              className="block h-[640px] w-full rounded-[22px] border-0 sm:h-[560px]"
               allow="payment"
             />
-          </Card>
+          </div>
         </div>
       </Section>
 
       <Section tone="sand" labelledBy="other-ways">
-        <div className="text-center">
-          <Ornament className="mx-auto mb-5" />
-          <h2 id="other-ways" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            OTHERS WAYS TO DONATE
-          </h2>
-        </div>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <Card className="flex flex-col">
-            <Image
-              src={images.bankTransfer.src}
-              alt={images.bankTransfer.alt}
-              width={images.bankTransfer.width}
-              height={images.bankTransfer.height}
-              sizes="96px"
-              className="size-24 rounded-2xl"
-            />
-            <h3 className="mt-5 font-sans text-sm font-bold tracking-[0.16em] text-gold-700">BANK TRANSFER</h3>
-            <dl className="mt-3 grid gap-1 text-pine-900">
-              <div>
-                <dt className="sr-only">Account name</dt>
-                <dd className="font-display text-xl font-semibold">Muallim Academy</dd>
-              </div>
-              <div>
-                <dt className="sr-only">Bank</dt>
-                <dd>Metro Bank</dd>
-              </div>
-              <div className="mt-2 font-medium tabular-nums">
-                <dt className="inline">Account No : </dt>
-                <dd className="inline">16458268</dd>
-              </div>
-              <div className="font-medium tabular-nums">
-                <dt className="inline">Sort code : </dt>
-                <dd className="inline">23-05-80</dd>
-              </div>
-            </dl>
+        <SectionTitle id="other-ways" center eyebrow="Other ways to donate" title="Bank transfer, JustGiving or card." />
+        <div className="mt-14 grid gap-[18px] lg:grid-cols-3">
+          <Card as="article" className="flex flex-col rounded-[28px]">
+            <span className="grid size-12 place-items-center rounded-full border border-gold-400/70 text-gold-700">
+              <Icon name="bank" className="size-6" />
+            </span>
+            <h3 className="mt-6 text-[2rem]">Bank transfer</h3>
+            <ul className="mt-4 divide-y divide-line">
+              {bank.map((b) => (
+                <li key={b.label} className="flex items-center justify-between gap-3 py-3">
+                  <div>
+                    <p className="text-xs font-bold tracking-[0.16em] text-gold-700 uppercase">{b.label}</p>
+                    <p className="mt-0.5 font-semibold text-teal-900 tabular-nums">{b.value}</p>
+                  </div>
+                  {b.copy ? <CopyButton value={b.value} label={b.label} /> : null}
+                </li>
+              ))}
+            </ul>
           </Card>
 
-          <SmartLink
-            href="https://www.justgiving.com/muallimacademy"
-            className="group flex flex-col rounded-[var(--radius-card)] border border-pine-100 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-pine-900/10 sm:p-8"
-          >
-            <Image
-              src={images.justGiving.src}
-              alt=""
-              width={images.justGiving.width}
-              height={images.justGiving.height}
-              sizes="96px"
-              className="size-24 rounded-2xl"
-            />
-            <h3 className="mt-5 flex items-center gap-2 text-2xl font-semibold">
-              Just Giving
-              <Icon name="external" className="size-5 text-gold-600 transition group-hover:translate-x-0.5" />
-            </h3>
-          </SmartLink>
+          <Card as="article" className="flex flex-col rounded-[28px]">
+            <span className="grid size-12 place-items-center rounded-full border border-gold-400/70 text-gold-700">
+              <Icon name="gift" className="size-6" />
+            </span>
+            <h3 className="mt-6 text-[2rem]">JustGiving</h3>
+            <p className="mt-2 leading-relaxed text-muted">Give through our JustGiving page.</p>
+            <SmartLink
+              href={JUSTGIVING_URL}
+              className="btn mt-auto inline-flex min-h-12 w-fit items-center gap-2 rounded-full border border-teal-900 px-6 font-bold text-teal-900 hover:bg-teal-900 hover:text-ivory"
+            >
+              Open JustGiving <Icon name="external" className="size-4" />
+            </SmartLink>
+          </Card>
 
-          <Card className="flex flex-col">
-            <Image
-              src={images.cardPayments.src}
-              alt={images.cardPayments.alt}
-              width={images.cardPayments.width}
-              height={images.cardPayments.height}
-              sizes="96px"
-              className="size-24 rounded-2xl"
-            />
+          <Card as="article" dark className="flex flex-col rounded-[28px]">
+            <span className="grid size-12 place-items-center rounded-full border border-gold-200/40 text-gold-200">
+              <Icon name="card" className="size-6" />
+            </span>
+            <h3 className="mt-6 text-[2rem] text-ivory">Card payments</h3>
+            <p className="mt-2 leading-relaxed text-teal-100">Visa, Mastercard, Maestro, Google Pay and Apple Pay, via SumUp.</p>
             <SmartLink
               href={SUMUP_URL}
-              className="mt-5 inline-flex w-fit flex-col rounded-2xl bg-pine-800 px-6 py-3 text-ivory transition-colors hover:bg-pine-700"
+              className="btn gold mt-8 inline-flex min-h-12 w-fit items-center gap-2 rounded-full px-6 font-bold text-ink"
             >
-              <span className="font-display text-xl font-semibold">Donate Now</span>
-              <span className="text-sm text-gold-200">Click here</span>
+              Donate Now <Icon name="external" className="size-4" />
             </SmartLink>
           </Card>
         </div>
+      </Section>
 
-        <div className="mx-auto mt-14 max-w-3xl space-y-5 text-center text-lg leading-relaxed text-stone">
+      <Section labelledBy="impact">
+        <SectionTitle
+          id="impact"
+          center
+          eyebrow="Your impact"
+          title="What your donation makes possible."
+          intro="Your contributions directly impact the lives of those we serve."
+        />
+        <ul className="mt-14 grid grid-cols-2 gap-[18px] lg:grid-cols-3">
+          {impact.map((i) => (
+            <Card as="li" key={i.title} className="flex flex-col items-start gap-5 !p-6 sm:flex-row sm:items-center sm:!p-7">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-teal-900 text-gold-200">
+                <Icon name={i.icon} className="size-6" />
+              </span>
+              <h3 className="text-[1.5rem] leading-tight sm:text-[1.75rem]">{i.title}</h3>
+            </Card>
+          ))}
+        </ul>
+        <div className="rv mx-auto mt-14 max-w-3xl space-y-5 text-center text-[1.0625rem] leading-[1.7] text-muted">
           <p>
             Your donations enable us to offer a wide range of services, including weekly Jummah prayers, free adult Quran
             classes and spiritual programmes. From providing meals to the homeless and offering educational opportunities
@@ -135,17 +152,21 @@ export default function OnlineDonationPage() {
             all. Thank you for your support!
           </p>
         </div>
-
-        {quote.enabled ? (
-          <figure className="mx-auto mt-14 max-w-3xl rounded-[var(--radius-card)] bg-pine-900 p-8 text-center text-ivory sm:p-12">
-            <Icon name="quote" className="mx-auto size-8 text-gold-300" />
-            <blockquote className="mt-4 font-display text-xl leading-relaxed sm:text-2xl">
-              <p>“ {quote.text} ”</p>
-            </blockquote>
-            <figcaption className="mt-5 font-semibold text-gold-200">{quote.source}</figcaption>
-          </figure>
-        ) : null}
       </Section>
+
+      {quote.enabled ? (
+        <section className="pb-20 sm:pb-28">
+          <Container>
+            <figure className="mx-auto max-w-3xl rounded-[36px] bg-panel p-10 text-center text-ivory sm:p-14">
+              <Icon name="quote" className="mx-auto size-8 text-gold-200" />
+              <blockquote className="mt-4 font-display text-2xl leading-relaxed">
+                <p>“ {quote.text} ”</p>
+              </blockquote>
+              <figcaption className="mt-5 font-semibold text-gold-200">{quote.source}</figcaption>
+            </figure>
+          </Container>
+        </section>
+      ) : null}
     </>
   );
 }

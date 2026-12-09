@@ -1,147 +1,152 @@
-import { ButtonLink, Card, Fact, Illustration, Lines, MapEmbed, Ornament, PageHeader, Section } from "@/components/ui";
-import { images } from "@/content/images";
+import { Icon, type IconName } from "@/components/icons";
+import { PageHero } from "@/components/page-hero";
+import { CtaPanel, LocationCard } from "@/components/sections";
+import { Badge, Button, Card, Container, Eyebrow, Fact, Section, SectionTitle } from "@/components/ui";
 import { notices } from "@/content/notices";
+import { adultSessions, places } from "@/content/programmes";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ title: "Adults Quran Class – Muallim Academy", path: "/adults-quran-class/" });
 
-const VICTORIA_HALL_MAP =
-  "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9916.914593027377!2d-0.3313641!3d51.5823727!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487613ed4bc5c5fd%3A0xf5e3f029f80cbbb1!2sJummah%20Prayer%20in%20Harrow%20-%20Muallim%20Academy!5e0!3m2!1sen!2s!4v1718964108653!5m2!1sen!2s";
+/** Existing application page with the adult-class Jotform. */
+const APPLY = "/adult-quran-class/";
 
-const sessions = [
-  {
-    title: "Absolute Beginners",
-    text: "This session is designed for those new to Quran reading or who cannot read Arabic. We will start from the basics, including learning the Arabic alphabet and simple words. You don’t need any prior knowledge.",
-    time: "07:45 PM - 08:00 PM",
-    location: ["Victoria Hall, 1-3 St Johns Rd,", "Harrow, Middlesex,", "HA1 6QT"],
-  },
-  {
-    title: "Intermediate Learners",
-    text: "This session is for individuals who have a basic understanding of Quran reading and wish to improve and widen their skills. We will focus on enhancing reading fluency, pronunciation, and comprehension.",
-    time: "08:00 PM - 09:00 PM",
-    location: ["Victoria Hall,", "1-3 St Johns Rd,", "Harrow, Middlesex,", "HA1 6QT"],
-  },
+const learn: { icon: IconName; title: string; text: string }[] = [
+  { icon: "letters", title: "Reading", text: "Start from the Arabic alphabet and simple words, or build on what you already know." },
+  { icon: "waves", title: "Tajweed", text: "The rules of correct, beautiful recitation, taught patiently and practised each week." },
+  { icon: "bookOpen", title: "Fluency", text: "Read with growing confidence, clearer pronunciation and better understanding." },
 ];
+
+function Actions({ dark }: { dark?: boolean }) {
+  return (
+    <>
+      <Button href={APPLY} arrow>
+        Apply Now
+      </Button>
+      <Button href={site.phone.href} variant={dark ? "ghost" : "outline"} icon="phone">
+        Call us
+      </Button>
+      <Button href={site.whatsapp.href} variant={dark ? "ghost" : "outline"} icon="whatsapp">
+        WhatsApp us
+      </Button>
+    </>
+  );
+}
 
 export default function AdultsQuranClassPage() {
   const onHold = notices.adultClassOnHold;
   return (
     <>
-      <PageHeader title="Adults Quran Class" />
+      <PageHero
+        title="Adults Quran Class"
+        eyebrow="Every Tuesday · Victoria Hall"
+        arabic="القرآن"
+        arabicLabel="The Quran"
+        badges={
+          <>
+            <Badge tone="gold">Brothers only</Badge>
+            <Badge tone="ghost">Free</Badge>
+          </>
+        }
+        intro="We invite you to our weekly Quran classes for brothers only at Victoria Hall in Harrow. Whether you are an absolute beginner or have some prior knowledge, our classes are designed to cater to your needs and help you on your journey of understanding and reciting the Quran."
+        actions={<Actions dark />}
+      />
 
       {onHold.enabled ? (
         <div role="status" className="bg-gold-100 py-6 text-center">
-          <h2 className="px-5 text-xl font-semibold">{onHold.lines.join(" ")}</h2>
+          <p className="px-6 font-display text-2xl font-semibold text-teal-900">{onHold.lines.join(" ")}</p>
         </div>
       ) : null}
 
-      <Section tone="ivory" labelledBy="brothers-only">
-        <div className="mx-auto max-w-3xl text-center">
-          <Ornament className="mx-auto mb-5" />
-          <h2 id="brothers-only" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            ADULTS QURAN CLASS (BROTHERS ONLY)
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-stone">
-            We invite you to our weekly Quran classes for brothers only at Victoria Hall in Harrow. Whether you are an
-            absolute beginner or have some prior knowledge, our classes are designed to cater to your needs and help you
-            on your journey of understanding and reciting the Quran.
-          </p>
-          <div className="mt-8">
-            <ButtonLink href="/adult-quran-class/" variant="gold">
-              Apply Now
-            </ButtonLink>
+      <Section labelledBy="about">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <SectionTitle id="about" eyebrow="It’s never too late" title="Learn the Quran, at your own pace." />
+          <div className="rv space-y-5 text-[1.0625rem] leading-[1.7] text-muted">
+            <p>
+              Are you an adult looking to improve your knowledge of the Quran? If so join us every Tuesday evening for our
+              Quran classes tailored specifically for adults. It’s never too late to embark on a journey of learning and
+              spiritual enrichment. Whether you’re a beginner seeking to develop a foundational understanding or someone
+              looking to deepen your existing knowledge, our classes are open to individuals of all levels.
+            </p>
+            <p>
+              Best of all, there’s no cost involved; our sole intention is to extend a helping hand to our community
+              members in their quest for Quranic knowledge and understanding. Our welcoming environment and experienced
+              teachers ensure that each participant feels supported and empowered on their path towards a greater
+              connection with the Quran.
+            </p>
           </div>
         </div>
+      </Section>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {sessions.map((s) => (
-            <Card key={s.title} className="flex flex-col">
-              <h2 className="text-2xl font-semibold">{s.title}</h2>
-              <p className="mt-3 leading-relaxed text-stone">{s.text}</p>
-              <div className="mt-6 grid gap-5 border-t border-pine-100 pt-6">
-                <Fact icon="calendar" label="DAY">
+      <Section tone="sand" labelledBy="levels">
+        <SectionTitle id="levels" center eyebrow="Two levels" title="Choose the class that fits you." />
+        <ul className="mt-14 grid gap-[18px] md:grid-cols-2">
+          {adultSessions.map((s, i) => (
+            <Card as="li" key={s.title} dark={i === 1} className="flex flex-col rounded-[28px] !p-8 sm:!p-10">
+              <div className="flex items-center justify-between gap-3">
+                <Eyebrow dark={i === 1}>Level {i + 1}</Eyebrow>
+                <Badge tone={i === 1 ? "gold" : "teal"}>Free</Badge>
+              </div>
+              <h3 className={`mt-4 text-[2.5rem] leading-[1.05] ${i === 1 ? "text-ivory" : ""}`}>{s.title}</h3>
+              <p className={`mt-4 mb-8 leading-[1.7] ${i === 1 ? "text-teal-100" : "text-muted"}`}>{s.text}</p>
+              <div className={`mt-auto grid gap-5 border-t pt-7 sm:grid-cols-2 ${i === 1 ? "border-gold-200/20" : "border-line"}`}>
+                <Fact icon="calendar" label="Day" dark={i === 1}>
                   Every Tuesday
                 </Fact>
-                <Fact icon="clock" label="TIME">
+                <Fact icon="clock" label="Time" dark={i === 1}>
                   {s.time}
-                </Fact>
-                <Fact icon="pin" label="LOCATION">
-                  <Lines lines={s.location} />
                 </Fact>
               </div>
             </Card>
           ))}
-        </div>
+        </ul>
+      </Section>
 
-        <div className="mt-8 grid gap-4 rounded-[var(--radius-card)] bg-pine-50 p-6 text-center text-pine-900 sm:p-8">
-          <p className="text-lg font-semibold">
-            The cost for this Quran class is free and open to brothers of all levels, including beginners.
-          </p>
-          <p className="text-stone">
-            The main entrance is located next to St John Baptist Church, Sheepcote Rd, Harrow, HA1 2JE
-          </p>
+      <Section labelledBy="learn">
+        <SectionTitle
+          id="learn"
+          eyebrow="What you’ll learn"
+          title="Reading, Tajweed and fluency."
+          intro="Whether you want to start with reading the Quran, looking to improve your Tajweed or become more fluent, our Quran class is open to all levels, from beginners to advanced."
+        />
+        <ul className="mt-14 grid gap-[18px] md:grid-cols-3">
+          {learn.map((l) => (
+            <Card as="li" key={l.title}>
+              <span className="grid size-12 place-items-center rounded-full border border-gold-400/70 text-gold-700">
+                <Icon name={l.icon} className="size-6" />
+              </span>
+              <h3 className="mt-6 text-[2rem]">{l.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{l.text}</p>
+            </Card>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="sand" labelledBy="where">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr]">
+          <SectionTitle
+            id="where"
+            eyebrow="Location"
+            title="Victoria Hall, Harrow"
+            intro="The cost for this Quran class is free and open to brothers of all levels, including beginners."
+          />
+          <LocationCard
+            heading="Victoria Hall"
+            lines={places.victoriaHall.lines}
+            note={places.victoriaHall.entrance}
+            map={places.victoriaHall.map}
+          />
         </div>
       </Section>
 
-      <Section tone="sand" labelledBy="adults-about">
-        <div className="grid items-start gap-12 lg:grid-cols-2">
-          <div>
-            <Ornament className="mb-5" />
-            <h2 id="adults-about" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Adults Quran Class
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-stone">
-              Are you an adult looking to improve your knowledge of the Quran? If so join us every Tuesday evening for
-              our Quran classes tailored specifically for adults. It’s never too late to embark on a journey of learning
-              and spiritual enrichment. Whether you’re a beginner seeking to develop a foundational understanding or
-              someone looking to deepen your existing knowledge, our classes are open to individuals of all levels.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={site.phone.href} variant="pine" icon="phone">
-                Call US
-              </ButtonLink>
-              <ButtonLink href={site.whatsapp.href} variant="outline" icon="whatsapp">
-                Whatsapp us
-              </ButtonLink>
-            </div>
-          </div>
-          <Illustration image={images.adultsQuranClass} sizes="(min-width: 1024px) 560px, 100vw" />
-        </div>
-
-        <div className="mt-16 grid gap-10 md:grid-cols-2">
-          <figure className="space-y-5">
-            <Illustration image={images.adultsQuranLantern} sizes="(min-width: 768px) 50vw, 100vw" />
-            <p className="leading-relaxed text-stone">
-              Best of all, there’s no cost involved; our sole intention is to extend a helping hand to our community
-              members in their quest for Quranic knowledge and understanding. Our welcoming environment and experienced
-              teachers ensure that each participant feels supported and empowered on their path towards a greater
-              connection with the Quran. Come join us as we come together to explore the timeless wisdom of the Quran
-              and strengthen our bonds as a community.
-            </p>
-          </figure>
-          <figure className="space-y-5">
-            <Illustration image={images.quran} sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[3/2]" />
-            <p className="leading-relaxed text-stone">
-              Moreover, attending weekly Quran classes can also help you stay motivated and focused on your religious
-              studies. It’s also a great way to stay connected with your faith and your community. Whether you want to
-              start with reading the Quran, looking to improve your Tajweed or become more fluent, our Quran class is
-              open to all levels, from beginners to advanced. So, don’t wait any longer – take the first step and join
-              our Quran class today! If you would like to attend, please fill out the following form by clicking on the
-              button below.
-            </p>
-          </figure>
-        </div>
-        <div className="mt-10 text-center">
-          <ButtonLink href="/adult-quran-class/" variant="gold">
-            Apply Now
-          </ButtonLink>
-        </div>
-      </Section>
-
-      <Section tone="sand" className="!pt-0 sm:!pt-0">
-        <MapEmbed src={VICTORIA_HALL_MAP} title="Map showing Victoria Hall, Harrow" />
-      </Section>
+      <section aria-labelledby="apply" className="py-20 sm:py-28">
+        <Container>
+          <CtaPanel id="apply" eyebrow="Brothers only · Free" title="Take the first step today." actions={<Actions dark />}>
+            <p>So, don’t wait any longer – take the first step and join our Quran class today!</p>
+          </CtaPanel>
+        </Container>
+      </section>
     </>
   );
 }

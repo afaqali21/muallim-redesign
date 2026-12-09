@@ -12,7 +12,7 @@ export function SocialLinks({ size = "md", className }: { size?: "sm" | "md"; cl
             target="_blank"
             rel="noopener noreferrer"
             className={cx(
-              "grid place-items-center rounded-full border border-current/25 text-current transition-colors hover:border-gold-300 hover:bg-gold-400 hover:text-pine-950",
+              "grid place-items-center rounded-full border border-current/25 text-current transition-colors hover:border-gold-300 hover:bg-gold-400 hover:text-teal-950",
               size === "sm" ? "size-8" : "size-11",
             )}
           >

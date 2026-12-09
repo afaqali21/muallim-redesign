@@ -6,7 +6,7 @@ import { Icon } from "../icons";
 import { cx } from "../ui";
 
 const inputBase =
-  "block w-full rounded-xl border bg-white px-4 py-3 text-base text-pine-950 shadow-sm transition placeholder:text-stone/60 focus:border-pine-600 focus:outline-none focus:ring-4 focus:ring-pine-200";
+  "block w-full rounded-xl border bg-white px-4 py-3 text-base text-teal-950 shadow-sm transition placeholder:text-muted/60 focus:border-teal-600 focus:outline-none focus:ring-4 focus:ring-teal-200";
 
 type FieldProps = {
   label: ReactNode;
@@ -24,7 +24,7 @@ function useFieldIds(name: string) {
 
 function Label({ htmlFor, children, required }: { htmlFor: string; children: ReactNode; required?: boolean }) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-pine-900">
+    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-teal-900">
       {children}
       {required ? (
         <span className="ml-0.5 text-red-700" aria-hidden>
@@ -39,7 +39,7 @@ function Help({ id, error, hint }: { id: { errorId: string; hintId: string }; er
   return (
     <>
       {hint ? (
-        <p id={id.hintId} className="mt-1 text-xs text-stone">
+        <p id={id.hintId} className="mt-1 text-xs text-muted">
           {hint}
         </p>
       ) : null}
@@ -79,7 +79,7 @@ export function TextField({
         required={required}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(ids, error, hint)}
-        className={cx(inputBase, error ? "border-red-600" : "border-pine-200")}
+        className={cx(inputBase, error ? "border-red-600" : "border-teal-200")}
         {...input}
       />
       <Help id={ids} error={error} hint={hint} />
@@ -110,7 +110,7 @@ export function TextArea({
         rows={6}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(ids, error, hint)}
-        className={cx(inputBase, "resize-y", error ? "border-red-600" : "border-pine-200")}
+        className={cx(inputBase, "resize-y", error ? "border-red-600" : "border-teal-200")}
         {...input}
       />
       <Help id={ids} error={error} hint={hint} />
@@ -123,7 +123,7 @@ export function SubmitButton({ children, pending }: { children: ReactNode; pendi
     <button
       type="submit"
       disabled={pending}
-      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-pine-800 px-8 font-semibold text-ivory shadow-sm transition-colors hover:bg-pine-700 disabled:cursor-wait disabled:opacity-70"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-teal-800 px-8 font-semibold text-ivory shadow-sm transition-colors hover:bg-teal-700 disabled:cursor-wait disabled:opacity-70"
     >
       {pending ? (
         <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-ivory/40 border-t-ivory" />
@@ -142,8 +142,8 @@ export function FormMessage({ state }: { state: FormState }) {
   return (
     <div ref={ref} tabIndex={-1} role="status" aria-live="polite" className="focus:outline-none">
       {state.status === "success" ? (
-        <p className="flex items-start gap-2 rounded-2xl border border-pine-200 bg-pine-50 p-4 font-medium text-pine-900">
-          <Icon name="check" className="mt-0.5 size-5 shrink-0 text-pine-600" />
+        <p className="flex items-start gap-2 rounded-2xl border border-teal-200 bg-teal-50 p-4 font-medium text-teal-900">
+          <Icon name="check" className="mt-0.5 size-5 shrink-0 text-teal-600" />
           {state.message}
         </p>
       ) : state.status === "error" ? (

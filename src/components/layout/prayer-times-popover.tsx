@@ -56,22 +56,22 @@ export function PrayerTimesPopover({ rows, dateLabel }: { rows: PrayerRow[]; dat
       <div
         id={panelId}
         hidden={!open}
-        className="absolute left-0 top-full z-50 mt-2 w-64 rounded-2xl border border-pine-100 bg-white p-4 text-pine-950 shadow-xl shadow-pine-950/20"
+        className="absolute left-0 top-full z-50 mt-2 w-64 rounded-2xl border border-teal-100 bg-white p-4 text-teal-950 shadow-xl shadow-teal-950/20"
       >
         {rows.length ? (
           <>
             <p className="mb-3 text-xs font-semibold tracking-wide text-gold-700 uppercase">{dateLabel}</p>
-            <dl className="divide-y divide-pine-50">
+            <dl className="divide-y divide-teal-50">
               {rows.map((r) => (
                 <div key={r.name} className="flex items-center justify-between py-1.5 text-sm">
-                  <dt className="text-stone">{r.name}</dt>
+                  <dt className="text-muted">{r.name}</dt>
                   <dd className="font-semibold tabular-nums">{r.time}</dd>
                 </div>
               ))}
             </dl>
           </>
         ) : (
-          <p className="text-sm text-stone">Prayer times are not available right now.</p>
+          <p className="text-sm text-muted">Prayer times are not available right now.</p>
         )}
       </div>
     </div>

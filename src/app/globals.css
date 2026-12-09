@@ -1,45 +1,79 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Design tokens — deep pine green + warm gold on ivory.
-   Text pairs are chosen for WCAG AA contrast:
-     pine-900 on ivory  ≈ 12:1   gold-700 on ivory ≈ 5:1
-     ivory on pine-900  ≈ 12:1   gold-200 on pine-900 ≈ 8:1
+   Design tokens — from design/muallim-home-design.html
+   Text pairs meet WCAG AA (4.5:1):
+     ink / teal-900 on ivory   ≈ 15:1 / 11:1
+     muted on ivory            ≈ 6.7:1
+     gold-700 on ivory         ≈ 5.6:1
+     ivory / gold-200 on teal-900 ≈ 11:1 / 8:1
+     teal-200 (#a9b8b2) on teal-900 ≈ 6:1
 ------------------------------------------------------------------- */
 @theme {
-  --color-pine-50: #eef6f3;
-  --color-pine-100: #d6eae3;
-  --color-pine-200: #abd3c6;
-  --color-pine-300: #7db8a7;
-  --color-pine-500: #2e8577;
-  --color-pine-600: #1d6e62;
-  --color-pine-700: #0f5a50;
-  --color-pine-800: #0d4a42;
-  --color-pine-900: #0b3b36;
-  --color-pine-950: #072622;
+  /* deep teal */
+  --color-teal-50: #eef4f2;
+  --color-teal-100: #cfd8d2; /* body text on dark */
+  --color-teal-200: #a9b8b2; /* muted text on dark */
+  --color-teal-300: #7fa39b;
+  --color-teal-500: #2c7a6f;
+  --color-teal-600: #1b665c;
+  --color-teal-700: #135a51;
+  --color-teal-800: #0f4a43;
+  --color-teal-900: #0b3b36; /* teal */
+  --color-teal-950: #062421; /* deep */
 
+  /* gold */
   --color-gold-100: #f7eed6;
-  --color-gold-200: #e9d29a;
-  --color-gold-300: #dfc07a;
-  --color-gold-400: #d4b15e;
-  --color-gold-500: #c9a24b;
-  --color-gold-600: #a9832f;
-  --color-gold-700: #7a5c17;
+  --color-gold-200: #e9cf8e; /* light gold */
+  --color-gold-300: #dcbc73;
+  --color-gold-400: #c9a45c; /* gold */
+  --color-gold-500: #b38d45;
+  --color-gold-600: #96742f;
+  --color-gold-700: #7a5c22; /* gold text on light */
+  --color-gold-800: #4f3b14;
 
-  --color-ivory: #fbf8f1;
-  --color-sand: #f2ead9;
-  --color-stone: #3b4a47;
+  /* neutrals */
+  --color-ivory: #f6f1e7;
+  --color-sand: #efe7d6;
+  --color-card: #fffdf8;
+  --color-line: #e3d9c4;
+  --color-ink: #10201e;
+  --color-muted: #4a5a57;
 
-  --font-sans: var(--font-plex), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), var(--font-plex-arabic), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
 
-  --radius-card: 1.5rem;
+  --breakpoint-nav: 900px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    /* Cormorant defaults to old-style figures; times and prices read better with lining ones. */
+    font-variant-numeric: lining-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-teal-900;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-400);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-gold-200);
+    color: var(--color-ink);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -48,153 +82,186 @@
     *,
     *::before,
     *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
     }
   }
-  body {
-    @apply bg-ivory text-pine-950 font-sans antialiased;
-  }
-  h1,
-  h2,
-  h3 {
-    @apply font-display text-pine-900;
-    text-wrap: balance;
-  }
-  p {
-    text-wrap: pretty;
-  }
-  :focus-visible {
-    outline: 3px solid var(--color-gold-500);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-  ::selection {
-    background: var(--color-gold-200);
-    color: var(--color-pine-950);
-  }
 }
 
-/* Subtle eight-point-star lattice. Used sparingly: hero, page headers, footer. */
-@utility bg-geometric {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-width='1' opacity='.28'%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='80' cy='0' r='6'/%3E%3Ccircle cx='0' cy='80' r='6'/%3E%3Ccircle cx='80' cy='80' r='6'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 80px 80px;
+/* Dark teal hero background (radial glow, as in the design). */
+@utility bg-hero {
+  background: radial-gradient(120% 90% at 75% 30%, #0f4a43 0%, #0b3b36 40%, #072a26 100%);
+}
+@utility bg-panel {
+  background: radial-gradient(90% 120% at 15% 0%, #135a51 0%, #0b3b36 45%, #062421 100%);
 }
 
-/* Gold-dotted divider used under section eyebrows. */
-@utility ornament {
-  background-image: radial-gradient(circle, var(--color-gold-500) 2px, transparent 2.5px);
-  background-size: 12px 6px;
-  background-repeat: repeat-x;
-  background-position: center;
-  height: 6px;
+/* Gold button fill. The travelling shimmer is a separate layer moved with transform,
+   so it runs on the GPU instead of repainting the button every frame. */
+@utility gold {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(110deg, #c9a45c 0%, #e9cf8e 50%, #c9a45c 100%);
 }
 
 /* ------------------------------------------------------------------
-   Motion. Everything is CSS-only (no JS, no layout work) and wrapped
-   in prefers-reduced-motion: no-preference, so visitors who ask for
-   less motion get a completely static page.
+   Motion (CSS only, so it costs no JavaScript). Everything sits in
+   prefers-reduced-motion: no-preference; visitors who ask for less
+   motion get a static page. Add .calm to a page to keep it still.
 ------------------------------------------------------------------- */
-@keyframes rise {
-  from {
-    transform: translateY(14px);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes fade-up {
+@keyframes up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-@keyframes float {
+@keyframes rise {
+  from {
+    transform: translateY(28px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spinr {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes bob {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translateY(-12px);
   }
 }
-@keyframes drift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes slide {
   to {
-    transform: translate3d(-80px, -80px, 0);
+    transform: translateX(-50%);
   }
 }
-@keyframes draw {
-  from {
-    transform: scaleX(0);
+@keyframes sheen {
+  0% {
+    transform: translateX(-110%);
   }
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+  60%,
+  100% {
+    transform: translateX(110%);
   }
 }
-@keyframes header-lift {
-  to {
-    box-shadow: 0 10px 30px -18px rgb(7 38 34 / 0.45);
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.35;
   }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.lift {
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.5s,
+    border-color 0.5s;
+}
+.lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -30px rgb(8 48 44 / 0.55);
+  border-color: var(--color-gold-400) !important;
+}
+.btn {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px rgb(201 164 92 / 0.7);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Load-in: headings only move (no fade) so they never delay Largest Contentful Paint. */
-  .motion-rise {
-    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* Staggered hero entrance. Headings only move (no fade) so they never delay LCP. */
+  .up {
+    animation: up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .motion-fade-up {
-    animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: var(--delay, 0ms);
+  .up-h {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  .motion-float {
-    animation: float 7s ease-in-out infinite;
+  .d1 {
+    animation-delay: 0.12s;
   }
-  .motion-draw {
-    transform-origin: left;
-    animation: draw 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .d2 {
+    animation-delay: 0.24s;
   }
-  /* Slowly drifting geometric pattern (transform only, so it stays on the GPU). */
-  .motion-drift {
-    inset: -80px 0 0 -80px !important;
-    animation: drift 60s linear infinite;
+  .d3 {
+    animation-delay: 0.36s;
+  }
+  .d4 {
+    animation-delay: 0.5s;
   }
 
+  .spin {
+    animation: spin 90s linear infinite;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .spinr {
+    animation: spinr 60s linear infinite;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  .bob {
+    animation: bob 6s ease-in-out infinite;
+    will-change: transform;
+  }
+  .glow {
+    animation: glow 4s ease-in-out infinite;
+  }
+  .track {
+    animation: slide 38s linear infinite;
+  }
+  .gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 243 207 / 0.85) 50%, transparent 65%);
+    transform: translateX(-110%);
+    animation: sheen 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Sections fade up as they scroll into view. */
   @supports (animation-timeline: view()) {
-    /* Scroll reveal for content blocks inside page sections. */
-    main section :is(h2:not(article h2, li h2), li, article, figure, table, .reveal),
-    main .reveal {
-      animation: reveal linear both;
+    .rv {
+      animation: up linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 90%;
-    }
-    main section .ornament {
-      transform-origin: center;
-      animation: draw linear both;
-      animation-timeline: view();
+      /* Finished once the element has fully entered, so nothing stays half-faded at rest. */
       animation-range: entry 0% entry 100%;
     }
-    /* Header gains a soft shadow once the page scrolls. */
-    .header-lift {
-      animation: header-lift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 160px;
-    }
+  }
+
+  /* Funeral Advice: a still, respectful page. */
+  .calm .rv,
+  .calm .spin,
+  .calm .spinr,
+  .calm .bob,
+  .calm .gold::after {
+    animation: none;
   }
 }

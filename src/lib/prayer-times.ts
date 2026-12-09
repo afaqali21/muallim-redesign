@@ -4,9 +4,9 @@ import timetable from "@/content/prayer-times.json";
 /**
  * Replaceable prayer-time provider.
  *
- *   PRAYER_TIMES_SOURCE=json     (default) read src/content/prayer-times.json
- *   PRAYER_TIMES_SOURCE=aladhan  fetch today's times from api.aladhan.com,
- *                                falling back to the JSON file if the API fails
+ *   PRAYER_TIMES_SOURCE=aladhan  (default) fetch today's Harrow times from api.aladhan.com
+ *                                (method 15), falling back to the JSON file if the API fails
+ *   PRAYER_TIMES_SOURCE=json     read src/content/prayer-times.json only
  *
  * To use the mosque's own timetable, replace the "days" in prayer-times.json
  * (keys "YYYY-MM-DD", values 24-hour "HH:MM"). To use a different API, add a
@@ -73,9 +73,9 @@ export async function getPrayerTimes(): Promise<PrayerTimes | null> {
 
   const date = todayInLondon();
   const times =
-    process.env.PRAYER_TIMES_SOURCE === "aladhan"
-      ? ((await fromAladhan(date)) ?? fromJson(date))
-      : fromJson(date);
+    process.env.PRAYER_TIMES_SOURCE === "json"
+      ? fromJson(date)
+      : ((await fromAladhan(date)) ?? fromJson(date));
   return times ? { date, times } : null;
 }
 
@@ -85,4 +85,10 @@ export function formatTime(hhmm: string): string {
   const suffix = h >= 12 ? "pm" : "am";
   const hour = h % 12 === 0 ? 12 : h % 12;
   return `${hour}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+/** "15:52" → "3:52" (compact 12-hour clock used in the top bar). */
+export function formatShort(hhmm: string): string {
+  const [h, m] = hhmm.split(":").map(Number);
+  return `${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, "0")}`;
 }

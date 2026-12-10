@@ -4,6 +4,10 @@ import timetable from "@/content/prayer-times.json";
 /**
  * Replaceable prayer-time provider.
  *
+ * The header (top bar) and the Jummah page use getSlmccPrayerTimes(), which reads
+ * https://www.slmcc.co.uk/prayertimes/ and falls back to the sources below.
+ * Everything else uses getPrayerTimes():
+ *
  *   PRAYER_TIMES_SOURCE=aladhan  (default) fetch today's Harrow times from api.aladhan.com
  *                                (method 15), falling back to the JSON file if the API fails
  *   PRAYER_TIMES_SOURCE=json     read src/content/prayer-times.json only
@@ -23,7 +27,10 @@ export type DayTimes = {
   isha: string;
 };
 
-export type PrayerTimes = { date: string; times: DayTimes };
+/** Congregation (jamā'ah) times, when the source publishes them. */
+export type IqamahTimes = Partial<Record<"fajr" | "dhuhr" | "asr" | "maghrib" | "isha", string>>;
+
+export type PrayerTimes = { date: string; times: DayTimes; iqamah?: IqamahTimes };
 
 const TZ = "Europe/London";
 
@@ -63,6 +70,60 @@ async function fromAladhan(date: string): Promise<DayTimes | null> {
   }
 }
 
+const SLMCC_URL = "https://www.slmcc.co.uk/prayertimes/";
+
+/** "6:10 am" → "06:10" */
+function to24h(text: string): string | null {
+  const m = /^(\d{1,2}):(\d{2})\s*(am|pm)$/i.exec(text.trim());
+  if (!m) return null;
+  let h = Number(m[1]) % 12;
+  if (m[3].toLowerCase() === "pm") h += 12;
+  return `${String(h).padStart(2, "0")}:${m[2]}`;
+}
+
+/**
+ * Parses the "Daily Prayer Time" plugin table on the SLMCC page. Returns null if
+ * the layout changed or the page shows a different day, so the next source is used.
+ */
+export function parseSlmcc(html: string, date: string): { times: DayTimes; iqamah: IqamahTimes } | null {
+  // The page header reads e.g. "10 December 2026"; make sure it is today's table.
+  const heading = /class="[^"]*dptTimetable[^"]*">[\s\S]*?<th[^>]*>\s*(\d{1,2} [A-Za-z]+ \d{4})/.exec(html)?.[1];
+  if (!heading) return null;
+  const shown = new Date(`${heading} 12:00 UTC`);
+  if (Number.isNaN(shown.getTime()) || shown.toISOString().slice(0, 10) !== date) return null;
+
+  // Vertical table rows: <th class="prayerName">Fajr</th><td class="begins">6:10 am</td> <td class="jamah">6:30 am</td>
+  const begins: Record<string, string> = {};
+  const iqamah: Record<string, string> = {};
+  const row = /<th class="prayerName[^"]*">\s*([A-Za-z]+)\s*<\/th>\s*<td[^>]*>\s*([^<]+?)\s*<\/td>(?:\s*<td class="jamah[^"]*">\s*([^<]+?)\s*<\/td>)?/g;
+  for (const m of html.matchAll(row)) {
+    const name = m[1].toLowerCase() === "zuhr" ? "dhuhr" : m[1].toLowerCase();
+    if (name in begins) continue; // only the first table
+    const b = to24h(m[2]);
+    if (b) begins[name] = b;
+    const j = m[3] ? to24h(m[3]) : null;
+    if (j) iqamah[name] = j;
+  }
+
+  const { fajr, sunrise, dhuhr, asr, maghrib, isha } = begins;
+  if (!fajr || !sunrise || !dhuhr || !asr || !maghrib || !isha) return null;
+  // SLMCC does not publish sunset; Maghrib begins at sunset.
+  return { times: { fajr, sunrise, dhuhr, asr, sunset: maghrib, maghrib, isha }, iqamah };
+}
+
+async function fromSlmcc(date: string): Promise<{ times: DayTimes; iqamah: IqamahTimes } | null> {
+  try {
+    const res = await fetch(SLMCC_URL, {
+      signal: AbortSignal.timeout(10000),
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; prayer-times-reader)" },
+    });
+    if (!res.ok) return null;
+    return parseSlmcc(await res.text(), date);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Today's times. Cached and baked into the static page, refreshed every 30 minutes,
  * so the date rolls over shortly after midnight without making pages dynamic.
@@ -77,6 +138,19 @@ export async function getPrayerTimes(): Promise<PrayerTimes | null> {
       ? fromJson(date)
       : ((await fromAladhan(date)) ?? fromJson(date));
   return times ? { date, times } : null;
+}
+
+/**
+ * Today's times from the SLMCC timetable (header and Jummah page),
+ * falling back to getPrayerTimes() if that page can't be read.
+ */
+export async function getSlmccPrayerTimes(): Promise<PrayerTimes | null> {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 1800, expire: 86400 });
+
+  const date = todayInLondon();
+  const slmcc = await fromSlmcc(date);
+  return slmcc ? { date, ...slmcc } : getPrayerTimes();
 }
 
 /** "07:46" → "7:46 am" (the live site's format). */

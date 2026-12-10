@@ -1,13 +1,14 @@
 import { site } from "@/content/site";
-import { formatShort, getPrayerTimes } from "@/lib/prayer-times";
+import { formatShort, getSlmccPrayerTimes } from "@/lib/prayer-times";
 import { Container } from "../ui";
 
 /** Thin utility bar: today's Harrow prayer times, phone and email. */
 export async function TopBar() {
-  const today = await getPrayerTimes();
+  const today = await getSlmccPrayerTimes();
   const t = today?.times;
   const rows = t
     ? [
+        { name: "Fajr", time: t.fajr },
         { name: "Sunrise", time: t.sunrise },
         { name: "Dhuhr", time: t.dhuhr },
         { name: "Asr", time: t.asr },

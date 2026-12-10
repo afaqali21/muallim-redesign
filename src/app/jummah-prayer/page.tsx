@@ -4,13 +4,13 @@ import { PageHero } from "@/components/page-hero";
 import { CtaPanel, LocationCard } from "@/components/sections";
 import { Button, Card, Container, Eyebrow, Rosette, Section, SectionTitle } from "@/components/ui";
 import { jummah, places } from "@/content/programmes";
-import { formatTime, getPrayerTimes } from "@/lib/prayer-times";
+import { formatTime, getSlmccPrayerTimes } from "@/lib/prayer-times";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ title: "Jummah Prayer – Muallim Academy", path: "/jummah-prayer/" });
 
 async function Timetable() {
-  const today = await getPrayerTimes();
+  const today = await getSlmccPrayerTimes();
   if (!today) {
     return <p className="mt-10 text-center text-muted">Today’s prayer times are not available right now.</p>;
   }

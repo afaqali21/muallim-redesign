@@ -9,7 +9,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const built = path.join(__dirname, ".next", "standalone", "server.js");
+const standalone = path.join(__dirname, ".next", "standalone");
+const built = path.join(standalone, "server.js");
 
 if (!fs.existsSync(built)) {
   console.error(
@@ -18,6 +19,21 @@ if (!fs.existsSync(built)) {
       "`bash scripts/plesk-deploy.sh`, then click Restart App in Node.js.",
   );
   process.exit(1);
+}
+
+// The standalone server only serves CSS/JS and images from its own folder, and
+// `next build` does not put them there. Copy them on every start, so the site
+// works however the build was run (deploy script, Plesk "Run script", by hand).
+for (const [from, to] of [
+  [path.join(__dirname, "public"), path.join(standalone, "public")],
+  [path.join(__dirname, ".next", "static"), path.join(standalone, ".next", "static")],
+]) {
+  try {
+    if (fs.existsSync(from)) fs.cpSync(from, to, { recursive: true, force: true });
+    else console.error("Missing " + from + ": run `npm run build` first.");
+  } catch (err) {
+    console.error("Could not copy " + from + " to " + to + ":", err);
+  }
 }
 
 require(built);

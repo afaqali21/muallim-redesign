@@ -45,3 +45,5 @@ next-env.d.ts
 design/
 docs/
 
+# Plesk upload zips (npm run package:plesk)
+/plesk-build/

@@ -9,7 +9,9 @@
     "lint": "eslint",
     "prayer-times": "node scripts/fetch-prayer-times.mjs",
     "typecheck": "tsc --noEmit",
-    "backdrops": "node scripts/make-backdrops.mjs"
+    "backdrops": "node scripts/make-backdrops.mjs",
+    "package:plesk": "node scripts/package-plesk.mjs",
+    "deploy:plesk": "bash scripts/plesk-deploy.sh"
   },
   "dependencies": {
     "next": "16.4.6",

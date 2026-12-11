@@ -97,7 +97,9 @@ export function parseSlmcc(html: string, date: string): { times: DayTimes; iqama
   const iqamah: Record<string, string> = {};
   const row = /<th class="prayerName[^"]*">\s*([A-Za-z]+)\s*<\/th>\s*<td[^>]*>\s*([^<]+?)\s*<\/td>(?:\s*<td class="jamah[^"]*">\s*([^<]+?)\s*<\/td>)?/g;
   for (const m of html.matchAll(row)) {
-    const name = m[1].toLowerCase() === "zuhr" ? "dhuhr" : m[1].toLowerCase();
+    // The midday prayer is "Zuhr", and "Jumuah" on Fridays.
+    const raw = m[1].toLowerCase();
+    const name = ["zuhr", "dhuhr", "jumuah", "jummah", "jumah"].includes(raw) ? "dhuhr" : raw;
     if (name in begins) continue; // only the first table
     const b = to24h(m[2]);
     if (b) begins[name] = b;

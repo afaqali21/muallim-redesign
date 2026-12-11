@@ -5,8 +5,13 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   cacheComponents: true,
   partialPrefetching: true,
+  // Self-contained build for Plesk: .next/standalone holds server.js and only the
+  // node_modules it needs. `npm run package:plesk` turns it into an upload zip.
+  output: "standalone",
   images: {
-    qualities: [75, 85],
+    // The only optimised image is the 37 KB logo. Turning the optimiser off means the
+    // build needs no native "sharp" binary, so a zip built on Windows runs on Linux.
+    unoptimized: true,
   },
   async redirects() {
     return [

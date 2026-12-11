@@ -7,7 +7,7 @@
 # Node.js settings for the domain:
 #     Application Root:          the Git deployment folder (e.g. /muallim-git)
 #     Document Root:             <that folder>/public
-#     Application Startup File:  .next/standalone/server.js
+#     Application Startup File:  server.js  (it starts .next/standalone/server.js)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

@@ -17,6 +17,7 @@ export const site = {
     { name: "Instagram", href: "https://www.instagram.com/muallim_academy/", icon: "instagram" },
     { name: "Twitter", href: "https://twitter.com/muallimacademy", icon: "x" },
     { name: "TikTok", href: "https://www.tiktok.com/@muallim.academy0", icon: "tiktok" },
+    { name: "YouTube", href: "https://www.youtube.com/@muallim-academy", icon: "youtube" },
   ],
   credits: {
     designedBy: { label: "Global Marketing Firm", href: "https://globalmarketingfirm.co.uk/" },
